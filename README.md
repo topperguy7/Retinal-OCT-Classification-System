@@ -31,28 +31,28 @@ A zero-login, browser-based web application for 4-class retinal Optical Coherenc
 ## Architecture & Workflow
 
 OCT Scan (JPEG/PNG)<br>
-│
-▼
-React Frontend  ──── POST /api/predict ────▶  Express API & Validation
-│
-▼
-Sharp Resize (224×224×3)
-& Normalize [-1, 1] Float32
-│
-▼
-ONNX Runtime (onnxruntime-node)
-├── Probabilities (1×4)
-└── Feature Maps (1×7×7×1280)
-│
-┌───────────────────┴───────────────────┐
-▼                                       ▼
-Grad-CAM Heatmap Generator              Triage & English Mapper
-(Weighted sum + ReLU + RGB)             (Class → Urgency & Text)
-│                                       │
-└───────────────────┬───────────────────┘
-▼
-JSON Response (<100 ms target)
-Rendered in React Results U
+│<br>
+▼<br>
+React Frontend  ──── POST /api/predict ────▶  Express API & Validation<br>
+│<br>
+▼<br>
+Sharp Resize (224×224×3)<br>
+& Normalize [-1, 1] Float32<br>
+│<br>
+▼<br>
+ONNX Runtime (onnxruntime-node)<br>
+├── Probabilities (1×4)<br>
+└── Feature Maps (1×7×7×1280)<br>
+│<br>
+┌───────────────────┴───────────────────┐<br>
+▼                                       ▼<br>
+Grad-CAM Heatmap Generator              Triage & English Mapper<br>
+(Weighted sum + ReLU + RGB)             (Class → Urgency & Text)<br>
+│                                       │<br>
+└───────────────────┬───────────────────┘<br>
+▼<br>
+JSON Response (<100 ms target)<br>
+Rendered in React Results U<br>
 
 ---
 
