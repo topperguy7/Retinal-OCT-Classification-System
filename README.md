@@ -105,9 +105,8 @@ retinal-oct-classifier/
 Local Setup
 Prerequisites
 
-    Node.js (v18+ recommended)
-
-    npm
+        Node.js (v18+ recommended)
+        npm
 
 1. Clone the repository
 
@@ -156,24 +155,24 @@ Sample Response:
 
 ## Roadmap
 
-- **[x] Literature survey & problem definition
-- **[x] System architecture, UML diagrams & DFDs
-- **[x] Dataset preprocessing (Kermany OCT) & MobileNetV2 baseline training
-- **[ ] Export dual-output eye_disease_model.onnx & classifier_weights.json
-- **[ ] Finalize React UI, Express API & Grad-CAM overlay integration
-- **[ ] End-to-end testing & latency benchmarking
-- **[ ] (Future) INT8 quantization (~3.5 MB), batch uploads, and onnxruntime-web offline inference
+- [x] Literature survey & problem definition
+- [x] System architecture, UML diagrams & DFDs
+- [x] Dataset preprocessing (Kermany OCT) & MobileNetV2 baseline training
+- [ ] Export dual-output eye_disease_model.onnx & classifier_weights.json
+- [ ] Finalize React UI, Express API & Grad-CAM overlay integration
+- [ ] End-to-end testing & latency benchmarking
+- [ ] (Future) INT8 quantization (~3.5 MB), batch uploads, and onnxruntime-web offline inference
 
 ---
 
 ## References
 
-- **D. S. Kermany et al., "Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning," Cell, vol. 172, no. 5, pp. 1122–1131, 2018.
-- **T. Tsuji et al., "Classification of Optical Coherence Tomography Images Using a Capsule Network," BMC Ophthalmology, vol. 20, no. 114, 2020.
-- **J. Kim and L. Tran, "Retinal Disease Classification from OCT Images Using Deep Learning Algorithms," IEEE CIBCB, pp. 1–6, 2021.
-- **H. Cui et al., "Octascope: A Lightweight Pre-Trained Model for Optical Coherence Tomography," IEEE Access, vol. 13, pp. 138005–138019, 2025.
-- **M. Sandler et al., "MobileNetV2: Inverted Residuals and Linear Bottlenecks," IEEE/CVF CVPR, 2018.
-- **R. R. Selvaraju et al., "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization," IJCV, 2020.
+- D. S. Kermany et al., "Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning," Cell, vol. 172, no. 5, pp. 1122–1131, 2018.
+- T. Tsuji et al., "Classification of Optical Coherence Tomography Images Using a Capsule Network," BMC Ophthalmology, vol. 20, no. 114, 2020.
+- J. Kim and L. Tran, "Retinal Disease Classification from OCT Images Using Deep Learning Algorithms," IEEE CIBCB, pp. 1–6, 2021.
+- H. Cui et al., "Octascope: A Lightweight Pre-Trained Model for Optical Coherence Tomography," IEEE Access, vol. 13, pp. 138005–138019, 2025.
+- M. Sandler et al., "MobileNetV2: Inverted Residuals and Linear Bottlenecks," IEEE/CVF CVPR, 2018.
+- R. R. Selvaraju et al., "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization," IJCV, 2020.
 
 ---
 
