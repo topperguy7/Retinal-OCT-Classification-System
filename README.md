@@ -105,8 +105,8 @@ retinal-oct-classifier/
 Local Setup
 Prerequisites
 
-        Node.js (v18+ recommended)
-        npm
+- Node.js (v18+ recommended)
+- npm
 
 1. Clone the repository
 
