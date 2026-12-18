@@ -30,7 +30,7 @@ A zero-login, browser-based web application for 4-class retinal Optical Coherenc
 
 ## Architecture & Workflow
 
-OCT Scan (JPEG/PNG)
+OCT Scan (JPEG/PNG)<br>
 │
 ▼
 React Frontend  ──── POST /api/predict ────▶  Express API & Validation
