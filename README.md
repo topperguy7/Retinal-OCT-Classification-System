@@ -87,40 +87,22 @@ retinal-oct-classifier/
 ├── Client/                     # React + TypeScript frontend (Vite)
 │   ├── public/
 │   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── App.tsx
-│   │   ├── index.css
-│   │   └── main.tsx
-│   ├── .gitignore
-│   ├── eslint.config.js
-│   ├── index.html
-│   ├── package-lock.json
-│   ├── package.json
-│   ├── README.md
-│   ├── tsconfig.app.json
-│   ├── tsconfig.json
-│   ├── tsconfig.node.json
-│   └── vite.config.ts
+│   │   ├── assets/             # Static assets & images
+│   │   ├── components/         # Reusable UI components
+│   │   ├── App.tsx             # Main application component
+│   │   ├── index.css           # Global styles
+│   │   └── main.tsx            # Entry point
+│   └── package.json
 ├── Server/                     # Node.js / Express + TypeScript backend
-│   ├── dist/                   # Compiled JavaScript output
-│   │   ├── controllers/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── utils/
-│   │   ├── app.js
-│   │   └── server.js
 │   ├── src/
-│   │   ├── controllers/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── utils/
-│   │   ├── app.ts
-│   │   └── server.ts
-│   ├── .env
-│   ├── package-lock.json
-│   ├── package.json
-│   └── tsconfig.json
+│   │   ├── controllers/        # Request handlers
+│   │   ├── models/             # ONNX model & weights
+│   │   ├── routes/             # API endpoints
+│   │   ├── utils/              # Preprocessing, Grad-CAM & triage helpers
+│   │   ├── app.ts              # Express app configuration
+│   │   └── server.ts           # Server entry point
+│   ├── .env.example            # Environment variable template (optional)
+│   └── package.json
 └── README.md
 ```
 
