@@ -84,19 +84,43 @@ Rendered in React Results U<br>
 
 ```text
 retinal-oct-classifier/
-├── client/                     # React frontend (upload UI, heatmap toggle, results)
-│   └── src/
-├── server/                     # Node.js / Express backend
-│   ├── models/
-│   │   ├── eye_disease_model.onnx
-│   │   └── classifier_weights.json
-│   ├── routes/
-│   │   └── predict.js          # POST /api/predict endpoint
-│   ├── utils/
-│   │   ├── preprocess.js       # Sharp resizing & normalization
-│   │   ├── gradcam.js          # 7×7×1280 feature map → 224×224 PNG heatmap
-│   │   └── triage.js           # Clinical urgency & English summary templates
-│   └── server.js
+├── Client/                     # React + TypeScript frontend (Vite)
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── README.md
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   ├── tsconfig.node.json
+│   └── vite.config.ts
+├── Server/                     # Node.js / Express + TypeScript backend
+│   ├── dist/                   # Compiled JavaScript output
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── utils/
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── utils/
+│   │   ├── app.ts
+│   │   └── server.ts
+│   ├── .env
+│   ├── package-lock.json
+│   ├── package.json
+│   └── tsconfig.json
 └── README.md
 ```
 
