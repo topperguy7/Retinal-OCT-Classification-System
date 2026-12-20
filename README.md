@@ -2,7 +2,7 @@
 
 A zero-login, browser-based web application for 4-class retinal Optical Coherence Tomography (OCT) scan classification with real-time CPU inference, Grad-CAM visual explainability, and automated clinical triage guidance.
 
-> **Status:** Mid-Term Development (System design, dataset preprocessing, and MobileNetV2 baseline complete; ONNX Runtime integration and full React/Node.js UI integration in progress).
+> **Status:** Mid-Term Development (System design, dataset preprocessing, and MobileNetV2 baseline complete; ONNX Runtime integration and full React/Node.js TypeScript UI integration in progress).
 
 ---
 
@@ -13,6 +13,7 @@ A zero-login, browser-based web application for 4-class retinal Optical Coherenc
 - **Zero-Python Web Inference:** Runs the exported MobileNetV2 model (`eye_disease_model.onnx`, ~14 MB) directly inside Node.js via `onnxruntime-node`—no separate Python microservice or GPU server required.
 - **Grad-CAM Visual Explainability:** Dual-output ONNX inference highlights the exact retinal layers driving each prediction via an interactive heatmap overlay.
 - **Automated Clinical Triage:** Maps model predictions and confidence scores into clear urgency tiers and plain-English clinical notes using validated templates.
+- **End-to-End Type Safety:** Built with **TypeScript** across both the React (Vite) frontend and the Node.js/Express backend for reliable API contracts and maintainability.
 
 ---
 
@@ -20,8 +21,8 @@ A zero-login, browser-based web application for 4-class retinal Optical Coherenc
 
 | Layer | Technology |
 | :--- | :--- |
-| **Frontend** | React (Drag-and-drop UI, results dashboard, Grad-CAM overlay) |
-| **Backend API** | Node.js / Express |
+| **Frontend** | React + TypeScript (Vite, drag-and-drop UI, results dashboard, Grad-CAM overlay) |
+| **Backend API** | Node.js / Express + TypeScript |
 | **Image Preprocessing** | Sharp (`224 × 224 × 3` resize & `[-1, 1]` Float32 normalization) |
 | **Model & Runtime** | MobileNetV2 (Keras → `tf2onnx` Opset 15) executed with `onnxruntime-node` |
 | **Explainability** | Dual-output Class Activation Mapping (Grad-CAM equivalent) |
@@ -30,29 +31,31 @@ A zero-login, browser-based web application for 4-class retinal Optical Coherenc
 
 ## Architecture & Workflow
 
-OCT Scan (JPEG/PNG)<br>
-│<br>
-▼<br>
-React Frontend  ──── POST /api/predict ────▶  Express API & Validation<br>
-│<br>
-▼<br>
-Sharp Resize (224×224×3)<br>
-& Normalize [-1, 1] Float32<br>
-│<br>
-▼<br>
-ONNX Runtime (onnxruntime-node)<br>
-├── Probabilities (1×4)<br>
-└── Feature Maps (1×7×7×1280)<br>
-│<br>
-┌───────────────────┴───────────────────┐<br>
-▼                                       ▼<br>
-Grad-CAM Heatmap Generator              Triage & English Mapper<br>
-(Weighted sum + ReLU + RGB)             (Class → Urgency & Text)<br>
-│                                       │<br>
-└───────────────────┬───────────────────┘<br>
-▼<br>
-JSON Response (<100 ms target)<br>
-Rendered in React Results U<br>
+```text
+OCT Scan (JPEG/PNG)
+│
+▼
+React + TypeScript Frontend ──── POST /api/predict ────▶ Express (TypeScript) API & Validation
+│
+▼
+Sharp Resize (224×224×3)
+& Normalize [-1, 1] Float32
+│
+▼
+ONNX Runtime (onnxruntime-node)
+├── Probabilities (1×4)
+└── Feature Maps (1×7×7×1280)
+│
+┌───────────────────┴───────────────────┐
+▼                                       ▼
+Grad-CAM Heatmap Generator              Triage & English Mapper
+(Weighted sum + ReLU + RGB)             (Class → Urgency & Text)
+│                                       │
+└───────────────────┬───────────────────┘
+▼
+JSON Response (<100 ms target)
+Rendered in React Results UI
+```
 
 ---
 
