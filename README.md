@@ -167,7 +167,7 @@ Sample Response:
 - [x] Literature survey & problem definition
 - [x] System architecture, UML diagrams & DFDs
 - [x] Dataset preprocessing (Kermany OCT) & MobileNetV2 baseline training
-- [ ] Export dual-output eye_disease_model.onnx & classifier_weights.json
+- [x] Export dual-output eye_disease_model.onnx & classifier_weights.json
 - [ ] Finalize React UI, Express API & Grad-CAM overlay integration
 - [ ] End-to-end testing & latency benchmarking
 - [ ] (Future) INT8 quantization (~3.5 MB), batch uploads, and onnxruntime-web offline inference
