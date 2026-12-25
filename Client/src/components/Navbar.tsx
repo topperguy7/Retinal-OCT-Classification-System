@@ -13,7 +13,7 @@ export default function Navbar({
   return(
     <div className="flex justify-between bg-green-300 p-4">
       <h1 
-      className="text-xl lg:text-4xl font-semibold"
+      className="text-xl lg:text-4xl font-semibold cursor-pointer"
       onClick={onGoHome}
       >CLIMRET</h1>
       <h1 

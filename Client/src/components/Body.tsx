@@ -81,7 +81,7 @@ export default function Body() {
         </label>
 
         {image && (
-          <div className="flex flex-col items-center gap-3 lg:gap-4">
+          <div className="flex flex-col items-center gap-2 lg:gap-2">
             <h1 className="text-base lg:text-2xl text-center">
               selected file: <span className="text-blue-600">{image.name}</span>
             </h1>
@@ -111,45 +111,225 @@ export default function Body() {
         )}
       </div>
 
-      {/* Results Section */}
-      {result && (
-        <div className="flex flex-col items-center gap-4 mt-10">
-          <h1 className="text-xl lg:text-4xl font-bold">Results :</h1>
+      {result &&
+        (() => {
+          const confidencePercent = (Number(result.confidence) * 100).toFixed(2);
+          const urgencyLower = (result.triageUrgency || "").toLowerCase();
+          const isLow = urgencyLower.includes("low");
+          const isHigh =
+            urgencyLower.includes("high") ||
+            urgencyLower.includes("urgent") ||
+            urgencyLower.includes("critical");
 
-          <div className="flex flex-col items-center text-center gap-2 max-w-2xl">
-            <h1 className="text-lg lg:text-2xl font-semibold">
-              PredictedClass:{" "}
-              <span className="text-green-700">{result.fullName}</span>
-            </h1>
-            <h1 className="text-lg lg:text-2xl font-semibold">
-              Probability:{" "}
-              <span className="text-green-700">
-                {(Number(result.confidence) * 100).toFixed(2)}%
-              </span>
-            </h1>
-            <h1 className="text-lg lg:text-2xl font-semibold">
-              triage Urgency:{" "}
-              <span className="text-green-700">{result.triageUrgency}</span>
-            </h1>
-            <h1 className="text-lg lg:text-2xl font-semibold">
-              summary: <span className="text-green-700">{result.summary}</span>
-            </h1>
-          </div>
+          const urgencyTheme = isHigh
+            ? {
+                bg: "bg-rose-50 border-rose-200",
+                text: "text-rose-900",
+                label: "text-rose-700",
+                dot: "bg-rose-500",
+                ring: "text-rose-500",
+                percentText: "text-rose-600",
+                badge: "bg-rose-50 text-rose-700 border-rose-200",
+              }
+            : isLow
+            ? {
+                bg: "bg-emerald-50 border-emerald-200",
+                text: "text-slate-900",
+                label: "text-emerald-700",
+                dot: "bg-emerald-500",
+                ring: "text-emerald-500",
+                percentText: "text-emerald-600",
+                badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+              }
+            : {
+                bg: "bg-amber-50 border-amber-200",
+                text: "text-slate-900",
+                label: "text-amber-700",
+                dot: "bg-amber-500",
+                ring: "text-amber-500",
+                percentText: "text-amber-600",
+                badge: "bg-amber-50 text-amber-700 border-amber-200",
+              };
 
-          {/* Only View Grad-CAM Button Appears in Results */}
-          {previewUrl && (
-            <button
-              type="button"
-              onClick={() => setIsGradCamModalOpen(true)}
-              className="mt-2 text-sm lg:text-xl px-5 py-2.5 lg:px-6 lg:py-3 bg-blue-500 text-white font-semibold shadow-lg border-2 border-black rounded-xl cursor-pointer hover:bg-blue-600 active:scale-95 transition-all ease-in-out duration-200"
-            >
-              View Grad-CAM
-            </button>
-          )}
-        </div>
-      )}
+          return (
+            <div className="flex flex-col lg:max-w-4xl m-auto gap-4 mt-10">
+              {/* Bento Grid Results Card */}
+              <div className="p-6 bg-slate-50/80 border border-slate-200 rounded-3xl shadow-sm">
+                {/* Header */}
+                <div className="mb-5">
+                  <h1 className="text-2xl lg:text-3xl font-bold text-slate-900">
+                    Results
+                  </h1>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1">
+                    <span>Retinal OCT Analysis</span>
+                    <span>•</span>
+                    <span className="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
+                      <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
+                      Analysis Complete
+                    </span>
+                  </div>
+                </div>
 
-      {/* Raw Image Preview Modal */}
+                {/* Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {/* Tile 1: Predicted Class */}
+                  <div className="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <svg
+                          className={`w-4 h-4 ${urgencyTheme.label}`}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+                          />
+                        </svg>
+                        Predicted Class
+                      </div>
+                      <h2 className="text-2xl lg:text-3xl font-bold text-slate-900 mt-4">
+                        {result.fullName}
+                      </h2>
+                    </div>
+
+                    <div className="mt-4">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium border ${urgencyTheme.badge}`}
+                      >
+                        <svg
+                          className="w-3.5 h-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                        {isLow
+                          ? "Normal / Within Normal Limits"
+                          : "Review Recommended"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Tile 2: Confidence Score */}
+                  <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3 self-start">
+                      Confidence Score
+                    </p>
+                    <div className="relative w-28 h-28">
+                      <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                        <path
+                          className="text-slate-100"
+                          strokeWidth="3.5"
+                          stroke="currentColor"
+                          fill="none"
+                          d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                        />
+                        <path
+                          className={urgencyTheme.ring}
+                          strokeWidth="3.5"
+                          strokeDasharray={`${confidencePercent}, 100`}
+                          strokeLinecap="round"
+                          stroke="currentColor"
+                          fill="none"
+                          d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                        />
+                      </svg>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <span
+                          className={`text-xl font-bold ${urgencyTheme.percentText}`}
+                        >
+                          {confidencePercent}%
+                        </span>
+                        <span className="text-[10px] font-medium text-slate-500">
+                          {Number(confidencePercent) >= 85
+                            ? "High Confidence"
+                            : "Moderate"}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tile 3: Triage Urgency */}
+                  <div
+                    className={`rounded-2xl border p-6 flex flex-col justify-between shadow-sm ${urgencyTheme.bg}`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                        <svg
+                          className={`w-4 h-4 ${urgencyTheme.label}`}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                          />
+                        </svg>
+                        Triage Urgency
+                      </div>
+                      <span
+                        className={`h-2.5 w-2.5 rounded-full ${urgencyTheme.dot}`}
+                      ></span>
+                    </div>
+                    <div className="mt-6">
+                      <p className={`text-xl lg:text-2xl font-bold ${urgencyTheme.text}`}>
+                        {result.triageUrgency}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Tile 4: Clinical Summary */}
+                  <div className="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-center">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                      <svg
+                        className="w-4 h-4 text-slate-400"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                        />
+                      </svg>
+                      Clinical Summary
+                    </div>
+                    <p className="text-sm lg:text-base text-slate-700 leading-relaxed">
+                      {result.summary}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Standalone View Grad-CAM Button Below */}
+              {previewUrl && (
+                <button
+                  type="button"
+                  onClick={() => setIsGradCamModalOpen(true)}
+                  className="mt-2 text-sm lg:text-xl px-5 py-2.5 lg:px-6 lg:py-3 bg-blue-500 text-white font-semibold shadow-lg border-2 border-black rounded-xl cursor-pointer hover:bg-blue-600 active:scale-95 transition-all ease-in-out duration-200"
+                >
+                  View Grad-CAM
+                </button>
+              )}
+            </div>
+          );
+        })()}
+
       {isModalOpen && previewUrl && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 lg:p-8 backdrop-blur-sm"
@@ -183,7 +363,6 @@ export default function Body() {
         </div>
       )}
 
-      {/* Grad-CAM Modal */}
       {isGradCamModalOpen && previewUrl && result && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 lg:p-8 backdrop-blur-sm"
