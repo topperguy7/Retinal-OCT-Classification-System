@@ -56,7 +56,7 @@ export default function Body() {
       const formData = new FormData();
       formData.append("image", image);
 
-      const res = await fetch("http://localhost:3000/api/predict", {
+      const res = await fetch("https://retinal-oct-classification-system.onrender.com/api/predict", {
         method: "POST",
         body: formData,
       });
