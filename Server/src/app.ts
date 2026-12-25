@@ -12,8 +12,8 @@ const __dirname = path.dirname(__filename);
 const app:Express = express();
 
 const corsOption: cors.CorsOptions = {
-  origin: '*',
-  methods: ['GET, POST', 'OPTIONS'],
+  origin: process.env.CLIENT_URL || '*',
+  methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type']
 };
 
@@ -21,7 +21,7 @@ app.use(cors(corsOption))
 app.use(express.json());
 
 app.get('/api/health', (_req: Request, res: Response): void => {
-  res.json({status: "ok", modelLoaded: Boolean(app.locals.seesion) });
+  res.json({status: "ok", modelLoaded: Boolean(app.locals.session) });
 });
 
 app.use('/api', predictRouter);
