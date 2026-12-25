@@ -27,8 +27,8 @@ app.get('/api/health', (_req: Request, res: Response): void => {
 app.use('/api', predictRouter);
 
 export async function loadModel():Promise<void>{
-  const ModelPath = path.join(__dirname, 'models', 'eye_disease_model.onnx');
-  const weightsPath = path.join(__dirname, 'models', 'classifier_weights.json');
+  const ModelPath = path.join(__dirname, 'src/models', 'eye_disease_model.onnx');
+  const weightsPath = path.join(__dirname, 'src/models', 'classifier_weights.json');
 
   console.log('Loading ONNX mdoel from', ModelPath);
   const session = await ort.InferenceSession.create(ModelPath);
