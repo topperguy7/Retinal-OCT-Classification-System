@@ -1,5 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import GradCamViewer from "./GradCamViewer";
+import CheckIsGrayscale from "./ChesIsGrayscale";
 
 type predictionResult = {
   fullName: string;
@@ -15,6 +16,7 @@ export default function Body() {
   const [result, setresult] = useState<predictionResult | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isGradCamModalOpen, setIsGradCamModalOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!image) {
@@ -28,7 +30,7 @@ export default function Body() {
     return () => URL.revokeObjectURL(objectUrl);
   }, [image]);
 
-  const handleImageClick = (e: ChangeEvent<HTMLInputElement>) => {
+  const handleImageClick = async(e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -36,6 +38,15 @@ export default function Body() {
     setresult(null);
     setIsModalOpen(false);
     setIsGradCamModalOpen(false);
+
+    const grayScale = await CheckIsGrayscale(file);
+    if(!grayScale){
+      setError(
+        "Uploaded image appears to be a color photo. Please upload a grayscale retinal OCT scan."
+      )
+    } else{
+      setError(null);
+    }
   };
 
   const handleResult = async () => {
@@ -51,10 +62,15 @@ export default function Body() {
       });
 
       if (!res.ok) {
-        const errorText = await res.text();
-        console.error("Server Error Details:", errorText);
-        throw new Error(`Request Failed: ${res.status}`);
+        const errorText = await res.json();
+        const message = errorText?.error || `Request Failed:${res.status}`;
+        setError(message);
+
+        console.error("Server Error Details:", message);
+        return;
       }
+
+      setError(null);
 
       const data: predictionResult = await res.json();
       setresult(data);
@@ -97,7 +113,7 @@ export default function Body() {
                 </button>
               )}
 
-              {!result && (
+              {!result && !error &&(
                 <button
                   type="button"
                   onClick={handleResult}
@@ -110,6 +126,10 @@ export default function Body() {
           </div>
         )}
       </div>
+
+      {error && 
+        <div className="max-w-lg mx-auto mt-6 text-center bg-rose-50 border border-rose-200 text-rose-700 px-5 py-3 rounded-xl text-sm lg:text-base font-medium shadow-sm">{error}
+        </div>}
 
       {result &&
         (() => {
@@ -153,9 +173,7 @@ export default function Body() {
 
           return (
             <div className="flex flex-col lg:max-w-4xl m-auto gap-4 mt-10">
-              {/* Bento Grid Results Card */}
               <div className="p-6 bg-slate-50/80 border border-slate-200 rounded-3xl shadow-sm">
-                {/* Header */}
                 <div className="mb-5">
                   <h1 className="text-2xl lg:text-3xl font-bold text-slate-900">
                     Results
@@ -170,9 +188,7 @@ export default function Body() {
                   </div>
                 </div>
 
-                {/* Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {/* Tile 1: Predicted Class */}
                   <div className="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -220,7 +236,6 @@ export default function Body() {
                     </div>
                   </div>
 
-                  {/* Tile 2: Confidence Score */}
                   <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col items-center justify-center text-center">
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3 self-start">
                       Confidence Score
@@ -259,7 +274,6 @@ export default function Body() {
                     </div>
                   </div>
 
-                  {/* Tile 3: Triage Urgency */}
                   <div
                     className={`rounded-2xl border p-6 flex flex-col justify-between shadow-sm ${urgencyTheme.bg}`}
                   >
@@ -291,7 +305,6 @@ export default function Body() {
                     </div>
                   </div>
 
-                  {/* Tile 4: Clinical Summary */}
                   <div className="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-center">
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
                       <svg
@@ -316,7 +329,6 @@ export default function Body() {
                 </div>
               </div>
 
-              {/* Standalone View Grad-CAM Button Below */}
               {previewUrl && (
                 <button
                   type="button"
